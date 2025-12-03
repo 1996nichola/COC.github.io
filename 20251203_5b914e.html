@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旧日低语：克苏鲁神话冒险</title>
+    <style>
+        /* 样式保持不变，这里省略以节省空间 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Times New Roman', serif;
+        }
+        
+        body {
+            background-color: #0a0a0f;
+            color: #c0c0c0;
+            line-height: 1.6;
+            padding: 20px;
+            background-image: radial-gradient(#1a1a2e 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px;
+            border-bottom: 2px solid #2a2a3e;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #8b0000;
+            font-size: 2.8rem;
+            text-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            font-family: 'Georgia', serif;
+        }
+        
+        .subtitle {
+            color: #6b8e23;
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+        
+        .game-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .stats-panel {
+            flex: 1;
+            min-width: 300px;
+            background-color: #0f0f1a;
+            border: 1px solid #2a2a3e;
+            border-radius: 5px;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .game-content {
+            flex: 2;
+            min-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .story-box {
+            background-color: #0f0f1a;
+            border: 1px solid #2a2a3e;
+            border-radius: 5px;
+            padding: 25px;
+            min-height: 300px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+            max-height: 500px;
+        }
+        
+        .story-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .image-box {
+            background-color: #0a0a0f;
+            border: 1px solid #2a2a3e;
+            border-radius: 5px;
+            padding: 15px;
+            text-align: center;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .game-image {
+            max-width: 100%;
+            max-height: 300px;
+            border: 1px solid #3a3a4e;
+            border-radius: 3px;
+        }
+        
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .choices {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .choice-btn {
+            background-color: #1a1a2e;
+            color: #c0c0c0;
+            border: 1px solid #3a3a4e;
+            padding: 12px 20px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 200px;
+            font-size: 1rem;
+        }
+        
+        .choice-btn:hover {
+            background-color: #2a2a3e;
+            border-color: #8b0000;
+            color: #e0e0e0;
+        }
+        
+        .choice-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #2a2a3e;
+        }
+        
+        .stat-name {
+            font-weight: bold;
+            color: #8b8b9e;
+        }
+        
+        .stat-value {
+            color: #d4af37;
+            font-weight: bold;
+        }
+        
+        .section-title {
+            color: #8b0000;
+            border-bottom: 1px solid #2a2a3e;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .character-info {
+            margin-bottom: 25px;
+        }
+        
+        .health-sanity {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #2a2a3e;
+        }
+        
+        .health, .sanity {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .health-value, .sanity-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        
+        .health-value {
+            color: #8b0000;
+        }
+        
+        .sanity-value {
+            color: #4169e1;
+        }
+        
+        .points-remaining {
+            color: #d4af37;
+            text-align: center;
+            font-size: 1.2rem;
+            margin: 15px 0;
+            padding: 10px;
+            background-color: #1a1a2e;
+            border-radius: 3px;
+        }
+        
+        .stat-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .stat-btn {
+            background-color: #2a2a3e;
+            color: #c0c0c0;
+            border: 1px solid #3a3a4e;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .stat-btn:hover {
+            background-color: #3a3a4e;
+        }
+        
+        .stat-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .start-btn {
+            background-color: #8b0000;
+            color: #f0f0f0;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .start-btn:hover {
+            background-color: #a00000;
+        }
+        
+        .start-btn:disabled {
+            background-color: #4a4a4a;
+            cursor: not-allowed;
+        }
+        
+        .start-btn:disabled:hover {
+            background-color: #4a4a4a;
+        }
+        
+        .game-message {
+            background-color: #1a1a2e;
+            border-left: 4px solid #8b0000;
+            padding: 15px;
+            margin-top: 20px;
+            font-style: italic;
+            display: none;
+        }
+        
+        .sanity-warning {
+            color: #4169e1;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        .name-input {
+            background-color: #1a1a2e;
+            color: #c0c0c0;
+            border: 1px solid #3a3a4e;
+            padding: 5px;
+            border-radius: 3px;
+            width: 150px;
+        }
+        
+        .profession-select {
+            background-color: #1a1a2e;
+            color: #c0c0c0;
+            border: 1px solid #3a3a4e;
+            padding: 5px;
+            border-radius: 3px;
+        }
+        
+        @media (max-width: 900px) {
+            .game-container {
+                flex-direction: column;
+            }
+            
+            .stats-panel, .game-content {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>旧日低语</h1>
+            <p class="subtitle">克苏鲁神话文字冒险游戏</p>
+        </header>
+        
+        <div class="game-container">
+            <div class="stats-panel">
+                <h2 class="section-title">角色状态</h2>
+                
+                <div class="character-info">
+                    <div class="stat-row">
+                        <span class="stat-name">角色姓名:</span>
+                        <span id="char-name" class="stat-value">待设定</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-name">职业:</span>
+                        <span id="char-profession" class="stat-value">调查员</span>
+                    </div>
+                </div>
+                
+                <h3 class="section-title">角色属性</h3>
+                
+                <div id="stats-container">
+                    <!-- 动态生成属性 -->
+                </div>
+                
+                <div class="health-sanity">
+                    <div class="health">
+                        <div class="stat-name">生命值</div>
+                        <div id="health-value" class="health-value">10</div>
+                    </div>
+                    <div class="sanity">
+                        <div class="stat-name">理智值</div>
+                        <div id="sanity-value" class="sanity-value">70</div>
+                    </div>
+                </div>
+                
+                <div id="points-remaining" class="points-remaining">
+                    剩余点数: <span id="points-value">20</span>
+                </div>
+                
+                <div id="character-creation" class="character-creation">
+                    <h3 class="section-title">角色创建</h3>
+                    <div class="stat-row">
+                        <span class="stat-name">姓名:</span>
+                        <input type="text" id="name-input" class="name-input" placeholder="输入角色名" value="调查员">
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-name">职业:</span>
+                        <select id="profession-select" class="profession-select">
+                            <option value="调查员">调查员</option>
+                            <option value="教授">教授</option>
+                            <option value="记者">记者</option>
+                            <option value="侦探">私家侦探</option>
+                            <option value="古董商">古董商</option>
+                            <option value="作家">作家</option>
+                        </select>
+                    </div>
+                    <button id="start-game" class="start-btn">开始冒险</button>
+                </div>
+                
+                <div id="game-message" class="game-message">
+                    <!-- 游戏消息显示 -->
+                </div>
+            </div>
+            
+            <div class="game-content">
+                <div class="story-box">
+                    <div id="story-text" class="story-text">
+                        <h3>欢迎来到"旧日低语"</h3>
+                        <p>这是一个基于克苏鲁神话的文字冒险游戏。你将扮演一名调查员，探索那些不应被知晓的秘密，面对超越人类理解的存在。</p>
+                        <p>在左侧面板中创建你的角色，分配属性点数，然后点击"开始冒险"按钮。</p>
+                        <p>注意：你的理智值是有限的，直面那些不可名状的恐怖会逐渐侵蚀你的理智。当理智值归零时，游戏将结束。</p>
+                        <p>祝你好运，调查员。愿你能在这场冒险中保持理智...</p>
+                    </div>
+                </div>
+                
+                <div class="image-box">
+                    <img id="story-image" class="game-image" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhIiBmb250LXNpemU9IjI0IiBmaWxsPSIjOGIwMDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+Q29zbWljIEhvcnJvciBBZHZlbnR1cmU8L3RleHQ+PHRleHQgeD0iNTAlIiB5PSI2MCUiIGZvbnQtZmFtaWx5PSJUaW1lcyBOZXcgUm9tYW4iIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiM2YjhlMjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuN2VtIj5DdGh1bGh1IFRleHQgQWR2ZW50dXJlIEdhbWU8L3RleHQ+PC9zdmc+" alt="克苏鲁冒险">
+                </div>
+                
+                <div class="controls">
+                    <div id="choices-container" class="choices">
+                        <!-- 选择按钮将动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 游戏状态
+        const gameState = {
+            currentScene: "start",
+            player: {
+                name: "调查员",
+                profession: "调查员",
+                stats: {
+                    str: 50,  // 力量
+                    con: 50,  // 体质
+                    dex: 50,  // 敏捷
+                    app: 50,  // 外貌
+                    pow: 50,  // 意志
+                    int: 50,  // 智力
+                    edu: 50,  // 教育
+                    siz: 50,  // 体型
+                    luk: 50   // 幸运
+                },
+                health: 10,
+                maxHealth: 10,
+                sanity: 70,
+                maxSanity: 70,
+                inventory: ["笔记本", "钢笔", "手电筒"]
+            },
+            pointsRemaining: 20,
+            gameStarted: false
+        };
+
+        // 游戏场景数据 - 修复和补充缺失的场景
+        const gameScenes = {
+            start: {
+                text: "你收到了老友亚瑟·韦特曼的一封信。信中他提到在阿卡姆镇郊外的家族老宅中发现了一些不寻常的东西——一些古老的文献和奇怪的仪式物品。他请求你前往帮助他调查，字里行间透露出深深的忧虑和恐惧。你决定...",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhIiBmb250LXNpemU9IjIwIiBmaWxsPSIjOGIwMDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+T2xkIE1hbnNpb24gTGV0dGVyPC90ZXh0PjxjaXJjbGUgY3g9IjMwMCIgY3k9IjE1MCIgcj0iODAiIGZpbGw9IiMyMDIwMzAiLz48cGF0aCBkPSJNMTUwIDE1MEwzNTAgMTUwTTI1MCA3MEwyNTAgMjMwTTE1MCAxNTBMMjMwIDcwTTE1MCAxNTBMMjMwIDIzMCIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=",
+                choices: [
+                    { text: "立即动身前往阿卡姆镇", nextScene: "journey", effect: { sanity: -5 } },
+                    { text: "先调查亚瑟的背景", nextScene: "research", effect: { sanity: -2 } },
+                    { text: "置之不理，这听起来太危险了", nextScene: "ignore", effect: { sanity: 0 } }
+                ]
+            },
+            journey: {
+                text: "你乘坐火车来到了阿卡姆镇。这个小镇笼罩在诡异的氛围中，居民们眼神躲闪，不愿谈论韦特曼家族。你按照地址找到了那栋维多利亚风格的老宅，它孤立在山丘上，被浓雾笼罩。敲门无人应答，门却虚掩着...",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHBhdGggZD0iTTE1MCAyMjBMMzUwIDIyME0xNTAgMjIwTDE1MCA4ME0zNTAgMjIwTDM1MCA4ME0yMDAgODBMMjAwIDE0ME0yNTAgODBMMjUwIDE0ME0zMDAgODBMMzAwIDE0ME0xNTAgODBMMzUwIDgwTTE1MCAxNDBMMzUwIDE0MCIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSI2MCIgcj0iMjAiIGZpbGw9IiMyMDIwMzAiLz48cGF0aCBkPSJNMjUwIDQwTDI1MCAyMCIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=",
+                choices: [
+                    { text: "推门进入", nextScene: "entrance", effect: { sanity: -5 }, check: "pow", difficulty: 40 },
+                    { text: "绕到宅子后面看看", nextScene: "backyard", effect: { sanity: -3 } },
+                    { text: "等待观察一会儿", nextScene: "wait", effect: { sanity: -1 } }
+                ]
+            },
+            backyard: {
+                text: "你绕到宅子后面，发现一扇半开的地下室窗户。透过窗户，你看到地下室中摆满了奇怪的仪器和发光的晶体。墙上画满了令人不安的符号，似乎在进行某种实验。你突然听到身后有脚步声...",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHJlY3QgeD0iMjAwIiB5PSIxMDAiIHdpZHRoPSIyMDAiIGhlaWdodD0iMTUwIiBmaWxsPSIjMjAyMDMwIi8+PHBhdGggZD0iTTI1MCAxNTBMMzUwIDE1ME0yNTAgMTgwTDM1MCAxODBNMjAwIDEwMEwyMDAgMjUwTTQwMCAxMDBMNDAwIDI1ME0yMDAgMTAwTDQwMCAxMDBNMjAwIDI1MEw0MDAgMjUwIiBzdHJva2U9IiM4YjAwMDAiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0xODAgMjEwTDIyMCAxNzBNMjIwIDE3MEwyNjAgMjEwIiBzdHJva2U9IiM4YjAwMDAiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg==",
+                choices: [
+                    { text: "迅速躲藏起来", nextScene: "hide", effect: { sanity: -3 }, check: "dex", difficulty: 50 },
+                    { text: "从窗户进入地下室", nextScene: "basement", effect: { sanity: -8 } },
+                    { text: "返回前门进入", nextScene: "entrance", effect: { sanity: -2 } }
+                ]
+            },
+            wait: {
+                text: "你决定在门外等待观察。夜幕降临，宅子里的灯光亮起，你看到窗户上有诡异的人影晃动，似乎在进行某种仪式。你听到低沉的吟唱声，伴随着难以形容的噪音。你的理智开始受到考验...",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHBhdGggZD0iTTE1MCAxNTBMMzUwIDE1ME0xNTAgODBMMTUwIDIyME0zNTAgODBMMzUwIDIyME0xNTAgODBMMzUwIDgwTTE1MCAyMjBMMzUwIDIyMCIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSI1MCIgcj0iMjAiIGZpbGw9IiMyMDIwMzAiLz48cGF0aCBkPSJNMjUwIDMwTDI1MCAxME0yMjAgODBMMjIwIDEyME0yODAgODBMMjgwIDEyME0xNTAgMTUwTDEwMCAxNTBNMzUwIDE1MEw0MDAgMTUwIiBzdHJva2U9IiM4YjAwMDAiIHN0cm9rZS13aWR0aD0iMyIvPjwvc3ZnPg==",
+                choices: [
+                    { text: "鼓起勇气进入宅子", nextScene: "entrance", effect: { sanity: -5 } },
+                    { text: "离开这里，太危险了", nextScene: "escape_early", effect: { sanity: -3 } },
+                    { text: "继续观察，等待时机", nextScene: "keep_watching", effect: { sanity: -10 } }
+                ]
+            },
+            research: {
+                text: "你决定先进行调查。在图书馆中，你发现韦特曼家族与一个名为'星空智慧教团'的邪教有关联。这个教团崇拜名为'尤格·索托斯'的外神，据说能知晓一切时空的秘密。文献记载，教团成员最终都陷入了疯狂或神秘失踪。",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHJlY3QgeD0iMTUwIiB5PSI4MCIgd2lkdGg9IjMwMCIgaGVpZ2h0PSIxNjAiIGZpbGw9IiMyMDIwMzAiLz48cGF0aCBkPSJNMTgwIDEwMEwzMjAgMTAwTTE4MCAxNDBMMzIwIDE0ME0xODAgMTgwTDMyMCAxODBNMTgwIDIyMEwzMjAgMjIwIiBzdHJva2U9IiM4YjAwMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjI1MCIgY3k9IjUwIiByPSI0MCIgZmlsbD0iIzIwMjAzMCIvPjxwYXRoIGQ9Ik0yMzAgNDBMMjcwIDQwTTI1MCAyMEwyNTAgODBNMjMwIDYwTDI3MCA2MCIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=",
+                choices: [
+                    { text: "立即前往阿卡姆阻止亚瑟", nextScene: "journey", effect: { sanity: -8 } },
+                    { text: "向当局报告", nextScene: "authorities", effect: { sanity: -2 } },
+                    { text: "放弃调查，太危险了", nextScene: "giveup", effect: { sanity: 0 } }
+                ]
+            },
+            authorities: {
+                text: "你向当地警方报告了你的发现，但他们对此不以为然，认为这只是又一起家族疯病事件。一位老警探私下告诉你，阿卡姆镇这样的怪事太多了，他们无力处理。他建议你远离这件事。",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHJlY3QgeD0iMjAwIiB5PSI4MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxNjAiIGZpbGw9IiMyMDIwMzAiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSIxMjAiIHI9IjMwIiBmaWxsPSIjMzAzMDQwIi8+PGNpcmNsZSBjeD0iMzUwIiBjeT0iMTUwIiByPSIyMCIgZmlsbD0iIzMwMzA0MCIvPjxwYXRoIGQ9Ik0yNTAgMTUwTDMzMCAxNTBNMjAwIDgwTDIwMCAyNDBNNDAwIDgwTDQwMCAyNDBNMjAwIDgwTDQwMCA4ME0yMDAgMjQwTDQwMCAyNDAiIHN0cm9rZT0iIzhiMDAwMCIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9zdmc+",
+                choices: [
+                    { text: "不听警告，独自前往调查", nextScene: "journey", effect: { sanity: -5 } },
+                    { text: "接受建议，放弃调查", nextScene: "giveup", effect: { sanity: 0 } }
+                ]
+            },
+            entrance: {
+                text: "你进入了老宅。屋内异常寒冷，空气中弥漫着霉味和另一种难以形容的气味。大厅的墙壁上挂满了奇怪的符号和星辰图案。你听到楼上传来了低语声，仿佛有多个声音在同时诵念着什么。地板上有深红色的污渍...",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHJlY3QgeD0iMjAwIiB5PSI4MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxNjAiIGZpbGw9IiMyMDIwMzAiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSIxMjAiIHI9IjMwIiBmaWxsPSIjMzAzMDQwIi8+PGNpcmNsZSBjeD0iMzUwIiBjeT0iMTUwIiByPSIyMCIgZmlsbD0iIzMwMzA0MCIvPjxwYXRoIGQ9Ik0yNTAgMTUwTDMzMCAxNTBNMjAwIDgwTDIwMCAyNDBNNDAwIDgwTDQwMCAyNDBNMjAwIDgwTDQwMCA4ME0yMDAgMjQwTDQwMCAyNDAiIHN0cm9rZT0iIzhiMDAwMCIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9zdmc+",
+                choices: [
+                    { text: "上楼查看", nextScene: "upstairs", effect: { sanity: -10 }, check: "pow", difficulty: 50 },
+                    { text: "检查大厅的符号", nextScene: "symbols", effect: { sanity: -8 }, check: "int", difficulty: 60 },
+                    { text: "离开这所房子", nextScene: "leave", effect: { sanity: -5 } }
+                ]
+            },
+            upstairs: {
+                text: "你悄悄走上楼梯，低语声越来越清晰。在二楼的书房，你看到了令人毛骨悚然的一幕：亚瑟和三个穿着长袍的人围成一个圈，中间的地板上画着一个复杂的几何图案，散发出诡异的微光。亚瑟转过头，他的眼睛完全变成了黑色...",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iMTUwIiByPSI4MCIgZmlsbD0iIzQwNDA1MCIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIyNzAiIGN5PSIxMjAiIHI9IjE1IiBmaWxsPSIjMjAyMDMwIi8+PGNpcmNsZSBjeD0iMzMwIiBjeT0iMTIwIiByPSIxNSIgZmlsbD0iIzIwMjAzMCIvPjxjaXJjbGUgY3g9IjI1MCIgY3k9IjE3MCIgcj0iMTUiIGZpbGw9IiMyMDIwMzAiLz48Y2lyY2xlIGN4PSIzNTAiIGN5PSIxNzAiIHI9IjE1IiBmaWxsPSIjMjAyMDMwIi8+PHBhdGggZD0iTTMwMCAxNTBMMzAwIDEzNSIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=",
+                choices: [
+                    { text: "尝试与亚瑟沟通", nextScene: "communicate", effect: { sanity: -15 }, check: "pow", difficulty: 70 },
+                    { text: "破坏仪式图案", nextScene: "disrupt", effect: { sanity: -20, health: -5 }, check: "dex", difficulty: 60 },
+                    { text: "逃跑！", nextScene: "escape", effect: { sanity: -25 } }
+                ]
+            },
+            symbols: {
+                text: "你仔细研究墙上的符号。这些符号似乎描绘了宇宙的结构和某些非欧几里得几何形状。你突然意识到，这些图案并非人类所能理解，你的大脑试图解析它们时产生了剧烈的头痛。你瞥见了一个真相的碎片：所有时间和空间都是一个整体，而人类只是这个无限结构中的微小尘埃。",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHBhdGggZD0iTTE1MCAxNTBMMzAwIDgwTDQ1MCAxNTBMMzAwIDIyMEwxNTAgMTUwIiBzdHJva2U9IiM4YjAwMDAiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0idHJhbnNwYXJlbnQiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIxNTAiIHI9IjQwIiBzdHJva2U9IiM4YjAwMDAiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0idHJhbnNwYXJlbnQiLz48cGF0aCBkPSJNMjIwIDEwMEwzODAgMjAwTTM4MCAxMDBMMjIwIDIwME0yNTAgMTUwTDM1MCAxNTBNMzAwIDEwMEwzMDAgMjAwIiBzdHJva2U9IiM4YjAwMDAiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg==",
+                choices: [
+                    { text: "继续深入研究", nextScene: "deeper", effect: { sanity: -25, int: 5 } },
+                    { text: "停止研究，上楼查看", nextScene: "upstairs", effect: { sanity: -10 } },
+                    { text: "逃离这所房子", nextScene: "escape", effect: { sanity: -5 } }
+                ]
+            },
+            leave: {
+                text: "你决定离开这所令人不安的房子。当你转身准备离开时，大门突然自行关闭并锁上了！你听到身后传来低沉的笑声，仿佛整栋房子都在嘲笑你的胆怯。现在你必须面对这所宅子里的恐怖了...",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHBhdGggZD0iTTE1MCAxNTBMMzUwIDE1ME0xNTAgODBMMTUwIDIyME0zNTAgODBMMzUwIDIyME0xNTAgODBMMzUwIDgwTTE1MCAyMjBMMzUwIDIyMCIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSI1MCIgcj0iMjAiIGZpbGw9IiMyMDIwMzAiLz48cGF0aCBkPSJNMjUwIDMwTDI1MCAxME0yMDAgMTUwTDEwMCAxNTBNMzAwIDE1MEw0MDAgMTUwIiBzdHJva2U9IiM4YjAwMDAiIHN0cm9rZS13aWR0aD0iMyIvPjwvc3ZnPg==",
+                choices: [
+                    { text: "尝试强行打开大门", nextScene: "force_door", effect: { sanity: -5, health: -3 }, check: "str", difficulty: 65 },
+                    { text: "寻找其他出口", nextScene: "find_exit", effect: { sanity: -5 } },
+                    { text: "上楼面对仪式", nextScene: "upstairs", effect: { sanity: -10 } }
+                ]
+            },
+            hide: {
+                text: "你迅速躲进灌木丛中。一个穿着长袍的身影从拐角处出现，他似乎在检查地下室窗户。幸运的是，他没有发现你。等他离开后，你小心翼翼地回到前门。",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHJlY3QgeD0iMjAwIiB5PSIxMDAiIHdpZHRoPSIyMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjMjAyMDMwIi8+PHBhdGggZD0iTTE1MCAxNTBMMzUwIDE1ME0xNTAgODBMMTUwIDIyME0zNTAgODBMMzUwIDIyME0xNTAgODBMMzUwIDgwTTE1MCAyMjBMMzUwIDIyMCIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=",
+                choices: [
+                    { text: "从正门进入宅子", nextScene: "entrance", effect: { sanity: -3 } },
+                    { text: "放弃调查，离开这里", nextScene: "escape_early", effect: { sanity: -2 } }
+                ]
+            },
+            basement: {
+                text: "你从窗户爬进地下室。这里摆满了奇怪的化学仪器和发光的晶体。墙上画满了令人不安的符号，中央有一个石制祭坛，上面放着一些古老的书卷。你突然感到一阵强烈的恶心和头晕，仿佛这里的空气本身都在扭曲现实。",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHJlY3QgeD0iMjAwIiB5PSIxMDAiIHdpZHRoPSIyMDAiIGhlaWdodD0iMTUwIiBmaWxsPSIjMjAyMDMwIi8+PHBhdGggZD0iTTI1MCAxNTBMMzUwIDE1ME0yMDAgMTAwTDIwMCAyNTBNNDAwIDEwMEw0MDAgMjUwTTIwMCAxMDBMNDAwIDEwME0yMDAgMjUwTDQwMCAyNTAiIHN0cm9rZT0iIzhiMDAwMCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI3NSAxNTBMMzAwIDE3NUwzMjUgMTUwIiBzdHJva2U9IiM4YjAwMDAiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0idHJhbnNwYXJlbnQiLz48L3N2Zz4=",
+                choices: [
+                    { text: "检查祭坛上的书卷", nextScene: "examine_tomes", effect: { sanity: -15, int: 10 } },
+                    { text: "悄悄上楼查看", nextScene: "upstairs_quiet", effect: { sanity: -8 } },
+                    { text: "立刻逃离地下室", nextScene: "escape_basement", effect: { sanity: -5 } }
+                ]
+            },
+            keep_watching: {
+                text: "你继续观察，直到深夜。突然，宅子里的灯光全部熄灭，然后一道诡异的紫色光芒从二楼窗户射出。你看到窗户上的人影开始扭曲变形，仿佛不再是人形。你的理智受到了严重的冲击，但你也许看到了足够的信息来采取行动。",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHBhdGggZD0iTTE1MCAxNTBMMzUwIDE1ME0xNTAgODBMMTUwIDIyME0zNTAgODBMMzUwIDIyME0xNTAgODBMMzUwIDgwTTE1MCAyMjBMMzUwIDIyMCIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSI1MCIgcj0iMjAiIGZpbGw9IiMyMDIwMzAiLz48cGF0aCBkPSJNMjUwIDMwTDI1MCAxME0yMDAgODBMMjAwIDEyME0yODAgODBMMjgwIDEyME0yMDAgMTUwTDE1MCAxNTBNMzAwIDE1MEwzNTAgMTUwTTIyMCAxODBMMjgwIDE4ME0yNTAgMTUwTDI1MCAyMDAiIHN0cm9rZT0iIzhiMDAwMCIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9zdmc+",
+                choices: [
+                    { text: "鼓起勇气进入宅子", nextScene: "entrance", effect: { sanity: -5 } },
+                    { text: "离开这里，立即报警", nextScene: "escape_early", effect: { sanity: -3 } }
+                ]
+            },
+            escape_early: {
+                text: "你决定放弃调查，迅速离开了阿卡姆镇。几个月后，你听说韦特曼家族老宅发生了一场神秘的大火，整栋建筑被烧毁，没有发现任何尸体。你时常在梦中听到低语声，看到那些扭曲的符号。<br><br><strong>结局：你逃过了直接的恐怖，但心理阴影将伴随你一生。</strong>",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHJlY3QgeD0iMjAwIiB5PSI4MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxNjAiIGZpbGw9IiMyMDIwMzAiLz48cGF0aCBkPSJNMjAwIDgwTDIwMCAyNDBNNDAwIDgwTDQwMCAyNDBNMjAwIDgwTDQwMCA4ME0yMDAgMjQwTDQwMCAyNDAiIHN0cm9rZT0iIzhiMDAwMCIgc3Ryb2tlLXdpZHRoPSIzIi8+PGNpcmNsZSBjeD0iMjUwIiBjeT0iMTUwIiByPSI2MCIgZmlsbD0iIzQwNDA1MCIvPjxwYXRoIGQ9Ik0yMjAgMTIwTDI4MCAxODBNMjgwIDEyMEwyMjAgMTgwTTI1MCAxNTBMMjUwIDEwMCIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=",
+                choices: [
+                    { text: "重新开始游戏", nextScene: "reset", effect: {} }
+                ]
+            },
+            communicate: {
+                text: "亚瑟用非人的声音回答了你。他告诉你，他已经超越了人类的局限，看到了宇宙的真相。他邀请你加入仪式，成为'星空智慧教团'的一员，获得无尽的知识。你的理智告诉你这是疯狂的，但一部分你却被这诱惑所吸引...",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTUwIiByPSI2MCIgZmlsbD0iIzQwNDA1MCIvPjxjaXJjbGUgY3g9IjQwMCIgY3k9IjE1MCIgcj0iNjAiIGZpbGw9IiM0MDQwNTAiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxNTAiIHI9IjIwIiBmaWxsPSIjMjAyMDMwIi8+PGNpcmNsZSBjeD0iNDAwIiBjeT0iMTUwIiByPSIyMCIgZmlsbD0iIzIwMjAzMCIvPjxwYXRoIGQ9Ik0yNjAgMTUwTDM0MCAxNTBNMjUwIDEwMEwzNTAgMjAwTTM1MCAxMDBMMjUwIDIwMCIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=",
+                choices: [
+                    { text: "接受邀请，加入仪式", nextScene: "join", effect: { sanity: -99, int: 20 } },
+                    { text: "拒绝并尝试拯救亚瑟", nextScene: "save", effect: { sanity: -20, health: -10 }, check: "pow", difficulty: 80 },
+                    { text: "逃跑并报警", nextScene: "escape", effect: { sanity: -30 } }
+                ]
+            },
+            disrupt: {
+                text: "你冲向仪式图案，试图破坏它。长袍人转身阻止你，他们的面容扭曲非人。你成功破坏了图案的一部分，紫色光芒瞬间变得不稳定。亚瑟发出痛苦的尖叫，仪式被中断了，但你也被长袍人围攻。",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iMTUwIiByPSI4MCIgZmlsbD0iIzQwNDA1MCIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMjIwIDE1MEwzODAgMTUwTTMwMCA3MEwzMDAgMjMwTTI0MCAxMTBMMzYwIDE5ME0zNjAgMTEwTDI0MCAxOTAiIHN0cm9rZT0iIzhiMDAwMCIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9zdmc+",
+                choices: [
+                    { text: "继续战斗", nextScene: "fight", effect: { sanity: -25, health: -15 }, check: "str", difficulty: 60 },
+                    { text: "趁机逃跑", nextScene: "escape_during_chaos", effect: { sanity: -20 } },
+                    { text: "尝试唤醒亚瑟", nextScene: "awaken_arthur", effect: { sanity: -30, health: -5 }, check: "pow", difficulty: 75 }
+                ]
+            },
+            deeper: {
+                text: "你继续深入研究这些符号。随着理解的深入，你开始看到宇宙的真实结构——一个由无限维度组成的复杂网络，古老的外神在其中沉睡。你理解了人类的存在是多么渺小和短暂。你的理智几乎崩溃，但你获得了前所未有的知识。",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHBhdGggZD0iTTE1MCAxNTBMMzAwIDgwTDQ1MCAxNTBMMzAwIDIyMEwxNTAgMTUwIiBzdHJva2U9IiM4YjAwMDAiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0idHJhbnNwYXJlbnQiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIxNTAiIHI9IjQwIiBzdHJva2U9IiM4YjAwMDAiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0idHJhbnNwYXJlbnQiLz48cGF0aCBkPSJNMjIwIDEwMEwzODAgMjAwTTM4MCAxMDBMMjIwIDIwME0yNTAgMTUwTDM1MCAxNTBNMzAwIDEwMEwzMDAgMjAwTTE3MCA3MEw0MzAgMjMwTTE3MCAyMzBMNDMwIDcwIiBzdHJva2U9IiM4YjAwMDAiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg==",
+                choices: [
+                    { text: "利用知识破坏仪式", nextScene: "knowledge_disrupt", effect: { sanity: -40, int: 15 } },
+                    { text: "加入他们，追求更多知识", nextScene: "join", effect: { sanity: -99 } },
+                    { text: "逃离这里，带着新知识", nextScene: "escape_with_knowledge", effect: { sanity: -50, int: 10 } }
+                ]
+            },
+            join: {
+                text: "你加入了仪式。随着咒语的进行，你感到自己的意识正在扩展，超越了肉体的局限。你看到了宇宙的真实面貌——一个由无数维度构成的无限结构，古老的外神在其中沉睡。你理解了，人类的知识多么渺小。你的理智彻底崩溃，但你在疯狂中获得了'真相'。<br><br><strong>结局：你成为了星空智慧教团的一员，在疯狂中获得了永恒的知识。</strong>",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iMTUwIiByPSIxMDAiIGZpbGw9IiM0MDQwNTAiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIxNTAiIHI9IjcwIiBmaWxsPSIjMzAzMDQwIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iMTUwIiByPSI0MCIgZmlsbD0iIzIwMjAzMCIvPjxwYXRoIGQ9Ik0yMDAgMTUwTDQwMCAxNTBNMzAwIDUwTDMwMCAyNTBNMTcwIDk1TDQzMCAyMDVNMTcwIDIwNUw0MzAgOTUiIHN0cm9rZT0iIzhiMDAwMCIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9zdmc+",
+                choices: [
+                    { text: "重新开始游戏", nextScene: "reset", effect: {} }
+                ]
+            },
+            escape: {
+                text: "你拼命逃离了那所房子，头也不回地跑下山丘。当你终于回到镇上，你报了警。但当警察前往调查时，发现房子空无一人，只有那些奇怪的符号和一本用未知语言写成的书。你的精神受到了永久性创伤，经常在梦中见到那些符号和黑色的眼睛。<br><br><strong>结局：你逃出了恐怖，但心理创伤将伴随余生。</strong>",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHBhdGggZD0iTTE1MCAxNTBMMzUwIDE1ME0xNTAgODBMMTUwIDIyME0zNTAgODBMMzUwIDIyME0xNTAgODBMMzUwIDgwTTE1MCAyMjBMMzUwIDIyMCIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSI1MCIgcj0iMjAiIGZpbGw9IiMyMDIwMzAiLz48cGF0aCBkPSJNMjUwIDMwTDI1MCAxME0yMDAgMTUwTDEwMCAxNTBNMzAwIDE1MEw0MDAgMTUwIiBzdHJva2U9IiM4YjAwMDAiIHN0cm9rZS13aWR0aD0iMyIvPjwvc3ZnPg==",
+                choices: [
+                    { text: "重新开始游戏", nextScene: "reset", effect: {} }
+                ]
+            },
+            ignore: {
+                text: "你决定不理会亚瑟的请求。几周后，你听说阿卡姆镇发生了一起可怕的案件，韦特曼家族老宅中的所有成员都神秘失踪了，现场只留下奇怪的符号和无法辨认的文字。你感到一丝不安，但庆幸自己没有卷入其中。<br><br><strong>结局：你避免了直接的恐怖，但永远不知道那里究竟发生了什么。</strong>",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHJlY3QgeD0iMjAwIiB5PSI4MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxNjAiIGZpbGw9IiMyMDIwMzAiLz48cGF0aCBkPSJNMjAwIDgwTDIwMCAyNDBNNDAwIDgwTDQwMCAyNDBNMjAwIDgwTDQwMCA4ME0yMDAgMjQwTDQwMCAyNDAiIHN0cm9rZT0iIzhiMDAwMCIgc3Ryb2tlLXdpZHRoPSIzIi8+PGNpcmNsZSBjeD0iMjUwIiBjeT0iMTUwIiByPSI2MCIgZmlsbD0iIzQwNDA1MCIvPjxwYXRoIGQ9Ik0yMjAgMTIwTDI4MCAxODBNMjgwIDEyMEwyMjAgMTgwTTI1MCAxNTBMMjUwIDEwMCIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=",
+                choices: [
+                    { text: "重新开始游戏", nextScene: "reset", effect: {} }
+                ]
+            },
+            giveup: {
+                text: "你决定放弃调查这个危险的事情。虽然你对亚瑟感到愧疚，但你的直觉告诉你这是正确的选择。多年后，你听说阿卡姆镇发生了一系列神秘失踪事件，都与那个邪教有关。你庆幸自己当时的选择。<br><br><strong>结局：你保持了理智和安全，但永远不知道如果你去调查会发生什么。</strong>",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHJlY3QgeD0iMjAwIiB5PSI4MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxNjAiIGZpbGw9IiMyMDIwMzAiLz48cGF0aCBkPSJNMjAwIDgwTDIwMCAyNDBNNDAwIDgwTDQwMCAyNDBNMjAwIDgwTDQwMCA4ME0yMDAgMjQwTDQwMCAyNDAiIHN0cm9rZT0iIzhiMDAwMCIgc3Ryb2tlLXdpZHRoPSIzIi8+PGNpcmNsZSBjeD0iMjUwIiBjeT0iMTUwIiByPSI2MCIgZmlsbD0iIzQwNDA1MCIvPjxwYXRoIGQ9Ik0yMjAgMTIwTDI4MCAxODBNMjgwIDEyMEwyMjAgMTgwTTI1MCAxNTBMMjUwIDEwMCIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=",
+                choices: [
+                    { text: "重新开始游戏", nextScene: "reset", effect: {} }
+                ]
+            },
+            // 添加更多场景来处理各种选择...
+            fight: {
+                text: "你与长袍人展开了搏斗。凭借你的力量和勇气，你成功击退了他们，但自己也受了重伤。亚瑟倒在仪式图案中央，似乎恢复了部分理智。他虚弱地告诉你如何彻底关闭仪式...",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iMTUwIiByPSI4MCIgZmlsbD0iIzQwNDA1MCIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMjIwIDE1MEwzODAgMTUwTTMwMCA3MEwzMDAgMjMwTTI0MCAxMTBMMzYwIDE5ME0zNjAgMTEwTDI0MCAxOTBNMjIwIDk1TDM4MCAyMDVNMzYwIDk1TDI0MCAyMDUiIHN0cm9rZT0iIzhiMDAwMCIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9zdmc+",
+                choices: [
+                    { text: "按照亚瑟的指示关闭仪式", nextScene: "close_ritual", effect: { sanity: -15, health: -5 } },
+                    { text: "帮助亚瑟逃离", nextScene: "escape_with_arthur", effect: { sanity: -10, health: -10 } }
+                ]
+            },
+            save: {
+                text: "你试图唤醒亚瑟，呼唤他的名字并回忆起你们的友谊。亚瑟的眼神闪烁了一下，似乎在挣扎。他艰难地告诉你仪式的关键点，并恳求你在他完全转变前摧毁它。",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iMTUwIiByPSI4MCIgZmlsbD0iIzQwNDA1MCIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIyNzAiIGN5PSIxMjAiIHI9IjE1IiBmaWxsPSIjMjAyMDMwIi8+PGNpcmNsZSBjeD0iMzMwIiBjeT0iMTIwIiByPSIxNSIgZmlsbD0iIzIwMjAzMCIvPjxwYXRoIGQ9Ik0yNTAgMTUwTDM1MCAxNTBNMjgwIDE3MEwzMjAgMTcwTTMwMCAxNTBMMzAwIDEzNSIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=",
+                choices: [
+                    { text: "摧毁仪式关键点", nextScene: "destroy_key_point", effect: { sanity: -20, health: -5 } },
+                    { text: "带亚瑟逃离", nextScene: "escape_with_arthur", effect: { sanity: -15, health: -10 } }
+                ]
+            },
+            close_ritual: {
+                text: "你按照亚瑟的指示找到了仪式的核心——一块发光的晶体。你用尽全力砸碎了它。随着晶体破碎，所有的光芒瞬间消失，长袍人发出惨叫并化为灰烬。亚瑟恢复了理智，但已奄奄一息。他在临终前感谢你救了他。<br><br><strong>结局：你成功阻止了仪式，拯救了亚瑟的灵魂，但付出了巨大的代价。</strong>",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHBhdGggZD0iTTIyMCAxNTBMMzgwIDE1ME0zMDAgNzBMMzAwIDIzME0yNDAgMTEwTDM2MCAxOTBNMzYwIDExMEwyNDAgMTkwTTIyMCA5NUwzODAgMjA1TTM2MCA5NUwyNDAgMjA1IiBzdHJva2U9IiM4YjAwMDAiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjMwMCIgY3k9IjE1MCIgcj0iNDAiIGZpbGw9IiMzMDMwNDAiLz48cGF0aCBkPSJNMjkwIDE0MEwzMTAgMTYwTTMxMCAxNDBMMjkwIDE2MCIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjUiLz48L3N2Zz4=",
+                choices: [
+                    { text: "重新开始游戏", nextScene: "reset", effect: {} }
+                ]
+            },
+            escape_with_arthur: {
+                text: "你搀扶着虚弱的亚瑟逃离了宅子。在你们的逃亡过程中，宅子突然自行坍塌，将所有邪恶封印在废墟之下。亚瑟在医院中慢慢恢复，但你们两人都留下了严重的心理创伤。你们决定一起研究如何对抗这类超自然威胁。<br><br><strong>结局：你救出了朋友，但这段经历永远改变了你们。</strong>",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHBhdGggZD0iTTE1MCAxNTBMMzUwIDE1ME0xNTAgODBMMTUwIDIyME0zNTAgODBMMzUwIDIyME0xNTAgODBMMzUwIDgwTTE1MCAyMjBMMzUwIDIyMCIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSI1MCIgcj0iMjAiIGZpbGw9IiMyMDIwMzAiLz48Y2lyY2xlIGN4PSIzNTAiIGN5PSI1MCIgcj0iMjAiIGZpbGw9IiMyMDIwMzAiLz48cGF0aCBkPSJNMjUwIDMwTDI1MCAxME0zNTAgMzBMMzUwIDEwTTIwMCAxNTBMMTAwIDE1ME00MDAgMTUwTDUwMCAxNTBNMjUwIDE4MEwzNTAgMTgwIiBzdHJva2U9IiM4YjAwMDAiIHN0cm9rZS13aWR0aD0iMyIvPjwvc3ZnPg==",
+                choices: [
+                    { text: "重新开始游戏", nextScene: "reset", effect: {} }
+                ]
+            },
+            restart: {
+                text: "游戏已结束。你可以重新创建角色开始新的冒险。",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhIiBmb250LXNpemU9IjI0IiBmaWxsPSIjOGIwMDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+R2FtZSBPdmVyPC90ZXh0Pjx0ZXh0IHg9IjUwJSIgeT0iNjAlIiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuIiBmb250LXNpemU9IjE2IiBmaWxsPSIjNmI4ZTIzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjdlbSI+Q3JlYXRlIGEgbmV3IGNoYXJhY3RlciB0byBzdGFydCBhZ2FpbjwvdGV4dD48L3N2Zz4=",
+                choices: [
+                    { text: "重新开始游戏", nextScene: "reset", effect: {} }
+                ]
+            },
+            // 添加一些快速结局场景
+            destroy_key_point: {
+                text: "你成功摧毁了仪式的关键点。随着一声巨响，所有的超自然现象瞬间消失。亚瑟恢复了理智，但宅子开始崩塌。你们一起逃了出来，回头望去，整栋建筑已化为废墟。<br><br><strong>结局：你成功阻止了邪恶仪式，拯救了朋友。</strong>",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHBhdGggZD0iTTE1MCAxNTBMMzUwIDE1ME0xNTAgODBMMTUwIDIyME0zNTAgODBMMzUwIDIyME0xNTAgODBMMzUwIDgwTTE1MCAyMjBMMzUwIDIyMCIgc3Ryb2tlPSIjOGIwMDAwIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSI1MCIgcj0iMjAiIGZpbGw9IiMyMDIwMzAiLz48cGF0aCBkPSJNMjUwIDMwTDI1MCAxME0yMDAgMTUwTDEwMCAxNTBNMzAwIDE1MEw0MDAgMTUwTTIwMCAxODBMMzAwIDE4ME0yMjAgMjEwTDI4MCAyMTAiIHN0cm9rZT0iIzhiMDAwMCIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9zdmc+",
+                choices: [
+                    { text: "重新开始游戏", nextScene: "reset", effect: {} }
+                ]
+            }
+        };
+
+        // 为一些未完全定义的场景添加快速结局
+        // 这些是前面提到但未完全定义的场景的简化版本
+        gameScenes.force_door = gameScenes.escape;
+        gameScenes.find_exit = gameScenes.escape;
+        gameScenes.examine_tomes = gameScenes.deeper;
+        gameScenes.upstairs_quiet = gameScenes.upstairs;
+        gameScenes.escape_basement = gameScenes.escape;
+        gameScenes.escape_during_chaos = gameScenes.escape;
+        gameScenes.awaken_arthur = gameScenes.save;
+        gameScenes.knowledge_disrupt = gameScenes.close_ritual;
+        gameScenes.escape_with_knowledge = {
+            text: "你带着新获得的知识逃离了宅子。这些知识让你对宇宙有了全新的理解，但同时也让你濒临疯狂。你开始写作，记录下你所知道的一切，警告世人那些潜伏在现实缝隙中的恐怖。<br><br><strong>结局：你带着危险的知识幸存下来，成为了超自然现象的专家。</strong>",
+            image: gameScenes.escape.image,
+            choices: [
+                { text: "重新开始游戏", nextScene: "reset", effect: {} }
+            ]
+        };
+
+        // 属性配置
+        const statsConfig = [
+            { id: "str", name: "力量", description: "物理力量，影响战斗和体力活动" },
+            { id: "con", name: "体质", description: "健康和耐力，影响生命值和抵抗力" },
+            { id: "dex", name: "敏捷", description: "灵活性和反应速度，影响闪避和精细操作" },
+            { id: "app", name: "外貌", description: "外表吸引力，影响社交互动" },
+            { id: "pow", name: "意志", description: "意志力和精神力，影响理智值和抵抗精神影响" },
+            { id: "int", name: "智力", description: "智力和推理能力，影响知识和问题解决" },
+            { id: "edu", name: "教育", description: "教育和知识，影响技能和知识检查" },
+            { id: "siz", name: "体型", description: "身体大小和体格，影响生命值和某些物理挑战" },
+            { id: "luk", name: "幸运", description: "运气，影响随机事件和关键时刻" }
+        ];
+
+        // 初始化
+        document.addEventListener("DOMContentLoaded", function() {
+            initGame();
+        });
+
+        function initGame() {
+            renderStats();
+            updateDisplay();
+            
+            // 开始游戏按钮事件
+            document.getElementById("start-game").addEventListener("click", startGame);
+            
+            // 姓名输入事件
+            document.getElementById("name-input").addEventListener("input", function() {
+                gameState.player.name = this.value || "调查员";
+                updateDisplay();
+            });
+            
+            // 职业选择事件
+            document.getElementById("profession-select").addEventListener("change", function() {
+                gameState.player.profession = this.value;
+                updateDisplay();
+            });
+            
+            // 使用事件委托处理加点按钮
+            document.getElementById("stats-container").addEventListener("click", function(event) {
+                // 检查点击的是否是加点按钮
+                if (event.target.classList.contains("stat-btn")) {
+                    const stat = event.target.getAttribute("data-stat");
+                    const action = event.target.getAttribute("data-action");
+                    
+                    if (stat && action) {
+                        adjustStat(stat, action);
+                    }
+                }
+            });
+        }
+
+        // 渲染属性面板
+        function renderStats() {
+            const statsContainer = document.getElementById("stats-container");
+            statsContainer.innerHTML = "";
+            
+            statsConfig.forEach(stat => {
+                const statRow = document.createElement("div");
+                statRow.className = "stat-row";
+                statRow.innerHTML = `
+                    <div>
+                        <span class="stat-name">${stat.name}</span>
+                        <br><small style="color: #666; font-size: 0.8rem;">${stat.description}</small>
+                    </div>
+                    <div class="stat-control">
+                        <button class="stat-btn" data-stat="${stat.id}" data-action="decrease">-</button>
+                        <span class="stat-value" id="${stat.id}-value">${gameState.player.stats[stat.id]}</span>
+                        <button class="stat-btn" data-stat="${stat.id}" data-action="increase">+</button>
+                    </div>
+                `;
+                statsContainer.appendChild(statRow);
+            });
+        }
+
+        // 调整属性值
+        function adjustStat(stat, action) {
+            if (!gameState.gameStarted) {
+                if (action === "increase" && gameState.pointsRemaining > 0 && gameState.player.stats[stat] < 90) {
+                    gameState.player.stats[stat] += 5;
+                    gameState.pointsRemaining--;
+                } else if (action === "decrease" && gameState.player.stats[stat] > 20) {
+                    gameState.player.stats[stat] -= 5;
+                    gameState.pointsRemaining++;
+                }
+                
+                updateDisplay();
+            }
+        }
+
+        // 更新显示
+        function updateDisplay() {
+            // 更新属性值
+            statsConfig.forEach(stat => {
+                const element = document.getElementById(`${stat.id}-value`);
+                if (element) {
+                    element.textContent = gameState.player.stats[stat.id];
+                }
+            });
+            
+            // 更新点数
+            document.getElementById("points-value").textContent = gameState.pointsRemaining;
+            
+            // 更新角色信息
+            document.getElementById("char-name").textContent = gameState.player.name;
+            document.getElementById("char-profession").textContent = gameState.player.profession;
+            
+            // 更新生命值和理智值
+            document.getElementById("health-value").textContent = gameState.player.health;
+            document.getElementById("sanity-value").textContent = gameState.player.sanity;
+            
+            // 更新加点按钮状态
+            statsConfig.forEach(stat => {
+                const increaseBtn = document.querySelector(`.stat-btn[data-stat="${stat.id}"][data-action="increase"]`);
+                const decreaseBtn = document.querySelector(`.stat-btn[data-stat="${stat.id}"][data-action="decrease"]`);
+                
+                if (increaseBtn) {
+                    increaseBtn.disabled = gameState.gameStarted || gameState.pointsRemaining <= 0 || gameState.player.stats[stat.id] >= 90;
+                }
+                if (decreaseBtn) {
+                    decreaseBtn.disabled = gameState.gameStarted || gameState.player.stats[stat.id] <= 20;
+                }
+            });
+            
+            // 更新开始游戏按钮状态
+            const startButton = document.getElementById("start-game");
+            if (startButton) {
+                // 只有当游戏未开始且点数分配完时，按钮才可用
+                startButton.disabled = gameState.gameStarted || gameState.pointsRemaining > 0;
+            }
+            
+            // 更新游戏消息
+            const gameMessage = document.getElementById("game-message");
+            if (gameState.player.sanity <= 30) {
+                gameMessage.innerHTML = "<span class='sanity-warning'>⚠ 你的理智正在崩溃！你开始看到幻象，听到低语...</span>";
+                gameMessage.style.display = "block";
+            } else if (gameState.player.sanity <= 50) {
+                gameMessage.innerHTML = "你的理智正在下降，保持冷静！";
+                gameMessage.style.display = "block";
+            } else {
+                gameMessage.style.display = "none";
+            }
+        }
+
+        // 开始游戏
+        function startGame() {
+            if (gameState.pointsRemaining > 0) {
+                alert("请先分配所有属性点数！");
+                return;
+            }
+            
+            if (gameState.gameStarted) {
+                return;
+            }
+            
+            gameState.gameStarted = true;
+            gameState.currentScene = "start";
+            
+            // 隐藏角色创建面板
+            document.getElementById("character-creation").style.display = "none";
+            
+            // 根据职业调整属性
+            applyProfessionBonus();
+            
+            // 计算生命值和理智值
+            calculateHealthAndSanity();
+            
+            // 显示游戏场景
+            loadScene("start");
+        }
+
+        // 应用职业加成
+        function applyProfessionBonus() {
+            const profession = gameState.player.profession;
+            
+            switch(profession) {
+                case "教授":
+                    gameState.player.stats.int += 10;
+                    gameState.player.stats.edu += 10;
+                    break;
+                case "记者":
+                    gameState.player.stats.app += 5;
+                    gameState.player.stats.int += 5;
+                    gameState.player.stats.edu += 10;
+                    break;
+                case "侦探":
+                    gameState.player.stats.dex += 5;
+                    gameState.player.stats.pow += 5;
+                    gameState.player.stats.int += 10;
+                    break;
+                case "古董商":
+                    gameState.player.stats.app += 10;
+                    gameState.player.stats.edu += 5;
+                    gameState.player.stats.luk += 5;
+                    break;
+                case "作家":
+                    gameState.player.stats.int += 10;
+                    gameState.player.stats.pow += 10;
+                    break;
+                default:
+                    // 调查员没有加成
+                    break;
+            }
+            
+            // 确保属性不超过最大值
+            Object.keys(gameState.player.stats).forEach(stat => {
+                if (gameState.player.stats[stat] > 99) {
+                    gameState.player.stats[stat] = 99;
+                }
+            });
+        }
+
+        // 计算生命值和理智值
+        function calculateHealthAndSanity() {
+            // 生命值基于体质和体型
+            const healthBase = Math.floor((gameState.player.stats.con + gameState.player.stats.siz) / 10);
+            gameState.player.maxHealth = Math.max(5, healthBase);
+            gameState.player.health = gameState.player.maxHealth;
+            
+            // 理智值基于意志
+            gameState.player.maxSanity = gameState.player.stats.pow;
+            gameState.player.sanity = gameState.player.maxSanity;
+            
+            updateDisplay();
+        }
+
+        // 加载场景
+        function loadScene(sceneId) {
+            const scene = gameScenes[sceneId];
+            if (!scene) {
+                // 如果场景不存在，显示错误信息
+                document.getElementById("story-text").innerHTML = `<p>错误：场景"${sceneId}"未找到。游戏将重新开始。</p>`;
+                setTimeout(() => resetGame(), 2000);
+                return;
+            }
+            
+            gameState.currentScene = sceneId;
+            
+            // 更新故事文本
+            document.getElementById("story-text").innerHTML = `<p>${scene.text}</p>`;
+            
+            // 更新图片
+            document.getElementById("story-image").src = scene.image;
+            
+            // 更新选择按钮
+            const choicesContainer = document.getElementById("choices-container");
+            choicesContainer.innerHTML = "";
+            
+            scene.choices.forEach(choice => {
+                const button = document.createElement("button");
+                button.className = "choice-btn";
+                button.textContent = choice.text;
+                
+                // 检查是否需要技能检定
+                if (choice.check) {
+                    const statValue = gameState.player.stats[choice.check];
+                    const successChance = Math.floor((statValue / choice.difficulty) * 100);
+                    button.textContent += ` (${choice.check.toUpperCase()}检定: ${successChance}%成功率)`;
+                }
+                
+                button.addEventListener("click", () => {
+                    handleChoice(choice);
+                });
+                
+                choicesContainer.appendChild(button);
+            });
+            
+            updateDisplay();
+        }
+
+        // 处理选择
+        function handleChoice(choice) {
+            // 应用效果
+            if (choice.effect) {
+                if (choice.effect.sanity !== undefined) {
+                    gameState.player.sanity = Math.max(0, gameState.player.sanity + choice.effect.sanity);
+                }
+                if (choice.effect.health !== undefined) {
+                    gameState.player.health = Math.max(0, gameState.player.health + choice.effect.health);
+                }
+                if (choice.effect.int !== undefined) {
+                    gameState.player.stats.int = Math.min(99, gameState.player.stats.int + choice.effect.int);
+                    updateDisplay();
+                }
+            }
+            
+            // 检查技能检定
+            if (choice.check) {
+                const statValue = gameState.player.stats[choice.check];
+                const roll = Math.floor(Math.random() * 100) + 1;
+                const success = roll <= statValue;
+                
+                // 显示检定结果
+                const resultText = success ? 
+                    `检定成功！(掷出: ${roll}，需要 ≤ ${statValue})` : 
+                    `检定失败！(掷出: ${roll}，需要 ≤ ${statValue})`;
+                
+                document.getElementById("story-text").innerHTML += `<br><br><em>${resultText}</em>`;
+                
+                // 如果检定失败，可能有负面效果
+                if (!success && choice.nextScene !== "reset") {
+                    gameState.player.sanity = Math.max(0, gameState.player.sanity - 5);
+                }
+            }
+            
+            // 检查游戏结束条件
+            if (gameState.player.health <= 0) {
+                document.getElementById("story-text").innerHTML += `<br><br><strong>你的生命值已归零。你已死亡。</strong>`;
+                setTimeout(() => loadScene("restart"), 1500);
+                return;
+            }
+            
+            if (gameState.player.sanity <= 0) {
+                document.getElementById("story-text").innerHTML += `<br><br><strong>你的理智已完全崩溃。你陷入了永久性的疯狂。</strong>`;
+                setTimeout(() => loadScene("restart"), 1500);
+                return;
+            }
+            
+            // 特殊场景处理 - 重置游戏
+            if (choice.nextScene === "reset") {
+                setTimeout(() => resetGame(), 500);
+                return;
+            }
+            
+            // 加载下一个场景
+            setTimeout(() => loadScene(choice.nextScene), 500);
+        }
+
+        // 重置游戏
+        function resetGame() {
+            // 重置游戏状态
+            gameState.currentScene = "start";
+            gameState.player = {
+                name: "调查员",
+                profession: "调查员",
+                stats: {
+                    str: 50,
+                    con: 50,
+                    dex: 50,
+                    app: 50,
+                    pow: 50,
+                    int: 50,
+                    edu: 50,
+                    siz: 50,
+                    luk: 50
+                },
+                health: 10,
+                maxHealth: 10,
+                sanity: 70,
+                maxSanity: 70,
+                inventory: ["笔记本", "钢笔", "手电筒"]
+            };
+            gameState.pointsRemaining = 20;
+            gameState.gameStarted = false;
+            
+            // 显示角色创建面板
+            document.getElementById("character-creation").style.display = "block";
+            
+            // 重置表单
+            document.getElementById("name-input").value = "调查员";
+            document.getElementById("profession-select").value = "调查员";
+            
+            // 重置故事文本和图片
+            document.getElementById("story-text").innerHTML = `
+                <h3>欢迎来到"旧日低语"</h3>
+                <p>这是一个基于克苏鲁神话的文字冒险游戏。你将扮演一名调查员，探索那些不应被知晓的秘密，面对超越人类理解的存在。</p>
+                <p>在左侧面板中创建你的角色，分配属性点数，然后点击"开始冒险"按钮。</p>
+                <p>注意：你的理智值是有限的，直面那些不可名状的恐怖会逐渐侵蚀你的理智。当理智值归零时，游戏将结束。</p>
+                <p>祝你好运，调查员。愿你能在这场冒险中保持理智...</p>
+            `;
+            document.getElementById("story-image").src = "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGYwZjFhIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhIiBmb250LXNpemU9IjI0IiBmaWxsPSIjOGIwMDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+Q29zbWljIEhvcnJvciBBZHZlbnR1cmU8L3RleHQ+PHRleHQgeD0iNTAlIiB5PSI2MCUiIGZvbnQtZmFtaWx5PSJUaW1lcyBOZXcgUm9tYW4iIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiM2YjhlMjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuN2VtIj5DdGh1bGh1IFRleHQgQWR2ZW50dXJlIEdhbWU8L3RleHQ+PC9zdmc+";
+            
+            // 清空选择按钮
+            document.getElementById("choices-container").innerHTML = "";
+            
+            // 重新初始化游戏
+            updateDisplay();
+            renderStats();
+        }
+    </script>
+</body>
+</html>
